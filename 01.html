@@ -182,7 +182,7 @@
             <strong>记忆口诀：</strong>遇到配对问题，先想哈希表。Two Sum 的变体非常多——Three Sum 实际上就是把第一层固定后，对剩余部分调用 Two Sum 逻辑。掌握了这道题的思路，你就拿到了"配对查找"类问题的钥匙。
         </div>
 
-        <p>我说一个真实的故事。有一次我面试一位候选人，他 Two Sum 写得飞快，HashMap 流畅地用了出来。但当我追问"为什么 HashMap 能在 O(1) 时间找到 complement"时，他愣住了。他知道怎么用，但不知道底层原理。所以请记住：<strong>哈希冲突、负载因子、扩容机制</strong>，这些概念面试官一定会问，不要只会调 API。</p>
+        <p>设想这样一个场景（教学示意）：一位候选人 Two Sum 写得飞快，HashMap 流畅地用了出来；可一旦被追问"为什么 HashMap 能在 O(1) 时间找到 complement"，就答不上来了——他知道怎么用，但不知道底层原理。这正是刷题最容易掉进去的坑：<strong>哈希冲突、负载因子、扩容机制</strong>，都是这类题常见的追问方向，不要只会调 API。</p>
 
         <h2 id="inplace">原地哈希技巧</h2>
 
@@ -247,7 +247,7 @@
         </figure>
 
         <div class="warning">
-            <strong>注意：</strong>这里的 while 不能写成 if！因为交换后 nums[i] 变成了一个新的数字，它可能也不在正确的位置上，需要继续处理。我见过很多人在这里写 if 然后百思不得其解——相信我，我也犯过这个错。
+            <strong>注意：</strong>这里的 while 不能写成 if！因为交换后 nums[i] 变成了一个新的数字，它可能也不在正确的位置上，需要继续处理。这里写成 if 是最常见的失误，交换后的新数字会被漏掉，测试用例一跑就露馅。
         </div>
 
         <p><strong>什么时候用原地哈希？</strong>题目出现约束 "1 到 n"、"0 到 n-1"、"长度为 n 的数组包含范围在 1..n 内的数"——这些都是强烈的提示信号。类似题目还有 Find All Numbers Disappeared in an Array（LeetCode 448）和 Find the Duplicate Number（LeetCode 287）。</p>
@@ -322,7 +322,7 @@
             <strong>重要模式：</strong>当你需要判断"某个元素的邻居是否存在"时，HashSet 是最佳选择。这个模式在后续的图论章节中还会反复出现——Union-Find 和 DFS 都能解决连续序列问题，但 HashSet 方案是最简洁的。
         </div>
 
-        <p>这里我讲一个自己的踩坑经历。我第一次写这道题时，在 <code>for num in nums</code>（原数组）而不是 <code>for num in num_set</code>（去重后的集合）上循环。结果有很多重复元素，while 循环把同一个序列跑了七八遍，LeetCode 直接报 TLE（Time Limit Exceeded）。被教育了一顿之后我才反应过来——<strong>在 HashSet 上遍历，天然去重，是最优选择</strong>。</p>
+        <p>设想一下（教学示意）：把循环写在 <code>for num in nums</code>（原数组）而不是 <code>for num in num_set</code>（去重后的集合）上。数组里有重复元素时，同一个序列会被重复扩展很多遍，复杂度从 O(n) 退化成接近 O(n²)，在 <code>n = 10⁵</code> 的规模上就可能 TLE（Time Limit Exceeded）。原因很直接——<strong>在 HashSet 上遍历，天然去重，是最优选择</strong>。</p>
 
         <h2 id="pitfalls">实战踩坑与技巧总结</h2>
 
