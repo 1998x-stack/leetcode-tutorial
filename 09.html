@@ -167,7 +167,7 @@ def postorder(root):
                 queue.append(node.right)
     return res</code></pre>
 
-        <p>这里的关键是先用 <code>level_size = len(queue)</code> 把本层节点数存下来。<code>range(level_size)</code> 在循环开始时只计算一次，而 <code>i == level_size - 1</code> 判断的正是“本层最后一个节点”。如果顺手写成 <code>i == len(queue)</code>，判断条件会随着 <code>pop(0)</code> 不断漂移——每弹出一个元素 <code>len(queue)</code> 就减一，<code>i</code> 与它对应的元素早已不是同一个，右视图就会漏值或错位。这个问题我当年就掉进去过，调试了半天才发现队列长度在循环中被修改了。</p>
+        <p>这里的关键是先用 <code>level_size = len(queue)</code> 把本层节点数存下来。<code>range(level_size)</code> 在循环开始时只计算一次，而 <code>i == level_size - 1</code> 判断的正是“本层最后一个节点”。如果顺手写成 <code>i == len(queue)</code>，判断条件会随着 <code>pop(0)</code> 不断漂移——每弹出一个元素 <code>len(queue)</code> 就减一，<code>i</code> 与它对应的元素早已不是同一个，右视图就会漏值或错位。这是排查层序遍历时最常见的误写：队列长度在循环里不断变化，<code>i</code> 和它对应的元素早已不是同一个。</p>
 
         <div class="warning">
             <strong>常见错误：</strong>在使用 <code>for _ in range(len(queue))</code> 时，Python 的 range 是在循环开始时计算好的——所以即使循环中 queue 的长度变了，range 也不会变。但如果用 <code>for i in range(len(queue))</code> 并在循环中 <code>pop(0)</code>，下标 <code>i</code> 对应的元素就不是你想象的那个了。建议用 <code>for _ in range(len(queue))</code> 这种不关心下标的写法。
@@ -339,7 +339,7 @@ def deserialize(data):
 
         <h3>坑 3：递归和迭代的选择</h3>
 
-        <p>在面试中，如果面试官只要求"实现前序遍历"，递归版本是最快最简洁的方案。但如果面试官追问"如果树有 10⁵ 个节点呢？"，你就需要立刻切换到迭代版本。我建议你<strong>对前序和中序的迭代遍历做到肌肉记忆</strong>——这几乎是每家大厂面试都会考的内容。</p>
+        <p>在面试中，如果面试官只要求"实现前序遍历"，递归版本是最快最简洁的方案。但如果面试官追问"如果树有 10⁵ 个节点呢？"，你就需要立刻切换到迭代版本。我建议你<strong>对前序和中序的迭代遍历做到肌肉记忆</strong>——这是树类题目的高频考点，值得练到能默写。</p>
 
         <table>
             <thead>
